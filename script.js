@@ -10,7 +10,7 @@ const presets = {
 };
 
 const funnyLines = [
-  "Bhagyo boleche, ekhon ar palano jabe na.",
+  "Bhaggo boleche, ekhon ar palano jabe na.",
   "Decision final. Appeal korle abar ghurao.",
   "Ami sudhu wheel ghuralam, dosh amar na.",
   "Mon ja chaichilo, wheel o tai bollo.",
@@ -118,17 +118,13 @@ function drawShareImage() {
   ctx.fill();
 
   ctx.textAlign = "center";
-  ctx.fillStyle = "#6b7280";
-  ctx.font = "600 38px system-ui, sans-serif";
-  ctx.fillText("Hi, I am Farhan Sadiq", 540, 220);
-
   ctx.fillStyle = "#1f2430";
   ctx.font = "800 84px system-ui, sans-serif";
-  ctx.fillText("Ki Korbo?", 540, 320);
+  ctx.fillText("Ki Korbo?", 540, 270);
 
   ctx.fillStyle = "#4b5563";
   ctx.font = "400 36px system-ui, sans-serif";
-  ctx.fillText("Wheel ghurao, decision nao", 540, 385);
+  ctx.fillText("Wheel ghurao, decision nao", 540, 340);
 
   ctx.fillStyle = "#fff7e6";
   ctx.beginPath();
