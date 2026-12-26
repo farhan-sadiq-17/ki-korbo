@@ -90,6 +90,7 @@ document.getElementById("spin").addEventListener("click", () => {
       resultEl.textContent = lastResult;
       funnyEl.textContent = lastFunny;
       shareBox.hidden = false;
+      makeShareImage();
     }
   }, 70);
 });
@@ -111,6 +112,16 @@ function wrapText(ctx, text, maxWidth) {
   return lines;
 }
 
+function roundedRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
 function drawShareImage() {
   const canvas = document.getElementById("shareCanvas");
   const ctx = canvas.getContext("2d");
@@ -121,8 +132,7 @@ function drawShareImage() {
   ctx.fillRect(0, 0, 1080, 1080);
 
   ctx.fillStyle = "#ffffff";
-  ctx.beginPath();
-  ctx.roundRect(70, 110, 940, 860, 48);
+  roundedRect(ctx, 70, 110, 940, 860, 48);
   ctx.fill();
 
   ctx.textAlign = "center";
@@ -135,8 +145,7 @@ function drawShareImage() {
   ctx.fillText("Wheel ghurao, decision nao", 540, 340);
 
   ctx.fillStyle = "#fff7e6";
-  ctx.beginPath();
-  ctx.roundRect(140, 450, 800, 240, 36);
+  roundedRect(ctx, 140, 450, 800, 240, 36);
   ctx.fill();
 
   ctx.fillStyle = "#1f2430";
@@ -154,8 +163,7 @@ function drawShareImage() {
   });
 
   ctx.fillStyle = "#ffb703";
-  ctx.beginPath();
-  ctx.roundRect(290, 875, 500, 64, 32);
+  roundedRect(ctx, 290, 875, 500, 64, 32);
   ctx.fill();
   ctx.fillStyle = "#1f2430";
   ctx.font = "700 30px system-ui, sans-serif";
@@ -164,32 +172,49 @@ function drawShareImage() {
   return canvas;
 }
 
-document.getElementById("makeImage").addEventListener("click", () => {
-  trackEvent("make-image");
+let shareDataUrl = "";
+
+function makeShareImage() {
   if (!lastResult) return;
-  const canvas = drawShareImage();
-  canvas.toBlob((blob) => {
-    shareBlob = blob;
-    preview.src = URL.createObjectURL(blob);
+  try {
+    const canvas = drawShareImage();
+    shareDataUrl = canvas.toDataURL("image/png");
+    preview.src = shareDataUrl;
     preview.hidden = false;
     downloadBtn.hidden = false;
     shareBtn.hidden = false;
-    shareNote.textContent = "Chobi ready. Download koro, ba Messenger e share koro.";
-  }, "image/png");
+    shareNote.textContent = "Chobi ready. Download koro, ba Messenger e share koro. Download na hole chobitar upor long press kore save koro.";
+    if (canvas.toBlob) {
+      canvas.toBlob((blob) => { shareBlob = blob; }, "image/png");
+    }
+  } catch (error) {
+    shareNote.textContent = "Chobi banate problem holo. Abar Ghurao diye try koro.";
+  }
+}
+
+document.getElementById("makeImage").addEventListener("click", () => {
+  trackEvent("make-image");
+  makeShareImage();
 });
 
 downloadBtn.addEventListener("click", () => {
-  if (!shareBlob) return;
+  if (!shareDataUrl) makeShareImage();
+  if (!shareDataUrl) return;
   const link = document.createElement("a");
-  link.href = URL.createObjectURL(shareBlob);
+  link.href = shareDataUrl;
   link.download = "ki-korbo-result.png";
+  document.body.appendChild(link);
   link.click();
-  shareNote.textContent = "Download hoye geche. Ekhon Facebook ba Messenger e chobi ta diye dao.";
+  link.remove();
+  shareNote.textContent = "Download shuru hoyeche. Na hole uporer chobitar upor long press kore save koro, tarpor Facebook ba Messenger e diye dao.";
 });
 
 shareBtn.addEventListener("click", async () => {
   trackEvent("share-messenger");
-  if (!shareBlob) return;
+  if (!shareBlob && shareDataUrl) {
+    try { shareBlob = await (await fetch(shareDataUrl)).blob(); } catch { shareBlob = null; }
+  }
+  if (!shareBlob) { downloadBtn.click(); return; }
   const file = new File([shareBlob], "ki-korbo-result.png", { type: "image/png" });
   const shareData = {
     title: "Ki Korbo?",
@@ -203,6 +228,16 @@ shareBtn.addEventListener("click", async () => {
       return;
     } catch {
       shareNote.textContent = "Share cancel hoyeche. Chaile chobi download kore pathao.";
+      return;
+    }
+  }
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: shareData.title, text: shareData.text, url: "https://farhan-sadiq-17.github.io/ki-korbo/" });
+      shareNote.textContent = "Link share hoyeche. Chobi chaile download kore pathao.";
+      return;
+    } catch {
+      shareNote.textContent = "Share cancel hoyeche. Chobi download kore pathao.";
       return;
     }
   }
