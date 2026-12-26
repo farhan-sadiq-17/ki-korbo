@@ -1,3 +1,10 @@
+
+function trackEvent(name) {
+  if (window.goatcounter && window.goatcounter.count) {
+    window.goatcounter.count({ path: name, event: true });
+  }
+}
+
 const presets = {
   khawa: ["Biryani", "Burger", "Fuchka", "Bashay khabo", "Cha ar biscuit", "Khichuri", "Noodles", "Pizza", "Muri makha", "Dim bhaji ar bhat"],
   pora: ["Math", "English", "Bangla", "General Knowledge", "Computer", "Age ghum, pore pora", "Revision dao", "Mock test dao", "Note banao", "Bondhu ke porao"],
@@ -65,6 +72,7 @@ document.getElementById("useCustom").addEventListener("click", () => {
 });
 
 document.getElementById("spin").addEventListener("click", () => {
+  trackEvent("spin");
   let ticks = 0;
   shareBox.hidden = true;
   preview.hidden = true;
@@ -157,6 +165,7 @@ function drawShareImage() {
 }
 
 document.getElementById("makeImage").addEventListener("click", () => {
+  trackEvent("make-image");
   if (!lastResult) return;
   const canvas = drawShareImage();
   canvas.toBlob((blob) => {
@@ -179,6 +188,7 @@ downloadBtn.addEventListener("click", () => {
 });
 
 shareBtn.addEventListener("click", async () => {
+  trackEvent("share-messenger");
   if (!shareBlob) return;
   const file = new File([shareBlob], "ki-korbo-result.png", { type: "image/png" });
   const shareData = {
@@ -201,6 +211,7 @@ shareBtn.addEventListener("click", async () => {
 });
 
 document.getElementById("shareFacebook").addEventListener("click", () => {
+  trackEvent("share-facebook");
   const url = encodeURIComponent("https://farhan-sadiq-17.github.io/ki-korbo/");
   window.open("https://www.facebook.com/sharer/sharer.php?u=" + url, "_blank", "noopener,width=640,height=560");
   shareNote.textContent = "Facebook share khuleche. Chobi chaile age chobi download kore post e diye dao.";
