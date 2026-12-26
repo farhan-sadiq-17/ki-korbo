@@ -18,13 +18,31 @@
     <button data-preset="pora">📚 Ki porbo</button>
     <button data-preset="ekhon">⚡ Ekhon ki korbo</button>
     <button data-preset="adda">🎉 Adda plan</button>
+    <button data-preset="ghum">😴 Ghum naki kaj</button>
+    <button data-preset="ghura">🚶 Kothay ghurbo</button>
+    <button data-preset="phone">📱 Phone rekhe ki korbo</button>
+    <button data-preset="luck">🍀 Ajke luck ki bole</button>
   </div>
 
   <div class="result" id="result">Button chap dao, bhagyo ja bole tai hobe</div>
   <p class="funny" id="funny"></p>
 
   <button class="spin" id="spin">🎡 Ghurao</button>
-  <button class="copy" id="copy" hidden>Result copy koro</button>
+
+  <section class="share" id="shareBox" hidden>
+    <h2>Result ta share koro 📸</h2>
+    <p>Chobi baniye download koro, ba direct share koro. Facebook, Messenger, jekhane iccha.</p>
+    <canvas id="shareCanvas" width="1080" height="1080" hidden></canvas>
+    <img id="sharePreview" alt="Tomar Ki Korbo result er chobi" hidden>
+    <div class="shareButtons">
+      <button id="makeImage">🖼️ Chobi banao</button>
+      <button id="downloadImage" hidden>⬇️ Chobi download</button>
+      <button id="shareImage" hidden>💬 Messenger e share</button>
+      <button id="shareFacebook">📘 Facebook e share</button>
+      <button class="copy" id="copy">Result copy koro</button>
+    </div>
+    <p class="shareNote" id="shareNote"></p>
+  </section>
 
   <section class="custom">
     <h2>Nijer option dao</h2>

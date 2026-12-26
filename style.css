@@ -72,3 +72,14 @@ footer { margin-top: 24px; color: #9ca3af; font-size: 13px; }
   h1 { font-size: 36px; }
   .result { font-size: 23px; }
 }
+.share { margin-top: 24px; padding: 20px; border-radius: 18px; background: #f8fafc; }
+.share h2 { margin: 0 0 4px; font-size: 20px; }
+.share p { color: #6b7280; font-size: 14px; }
+.share img { width: 100%; max-width: 360px; border-radius: 18px; margin: 12px auto; display: block; box-shadow: 0 10px 30px rgba(31,36,48,.14); }
+.share img[hidden] { display: none; }
+.shareButtons { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.shareButtons button { background: #ffffff; border: 2px solid #e5e7eb; }
+#makeImage { background: #ffb703; border-color: #ffb703; }
+#shareImage { background: #dbeafe; }
+#shareFacebook { background: #e0e7ff; }
+.shareNote { min-height: 20px; }
