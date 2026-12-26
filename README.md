@@ -1,6 +1,6 @@
 # Ki Korbo? 🤔
 
-Confused? Wheel ghurao, decision nao, pore amake dosh dio na. 😄
+Confused? Wheel ghurao, decision nao, amar kintu kono dosh nai. 😄
 
 Ki khabo, ki porbo, ekhon ki korbo, ghum naki kaj, kothay ghurbo, ei choto choto confusion er jonno ekta fun decision maker. Ready option ache, nijer option o deya jay. Result er chobi baniye download kora jay, Facebook ar Messenger e share o kora jay.
 
